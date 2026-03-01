@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireSafety Home | Пожарная безопасность в быту</title>
+    <style>
+        /* === ОСНОВНЫЕ НАСТРОЙКИ И ЦВЕТА === */
+        :root {
+            --primary-color: #b71c1c;       /* Темно-красный для заголовков */
+            --accent-color: #d32f2f;        /* Ярко-красный для акцентов */
+            --secondary-color: #f57c00;     /* Темно-оранжевый для кнопок */
+            --text-color: #1a1a1a;          /* Почти черный текст (контраст) */
+            --bg-color: #e0e0e0;            /* Серый фон страницы */
+            --white: #ffffff;               /* Белый */
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.15); /* Тень карточек */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* === ШАПКА САЙТА === */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* === ГЛАВНЫЙ ЭКРАН (HERO) === */
+        .hero {
+            /* Затемнение 80% для контраста белого текста */
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1599307767316-77f6b4d13d68?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            /* Центрирование блока текста */
+            margin: 0 auto 30px auto; 
+            max-width: 700px;
+            font-weight: 500;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            width: 100%;
+        }
+
+        /* === КНОПКИ === */
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 15px 40px;
+            border: 3px solid var(--white); /* Белая рамка для видимости */
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: var(--white);
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        /* === СЕКЦИИ === */
+        section {
+            padding: 80px 0;
+            background: var(--white);
+            margin-bottom: 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        /* Чередование фона для разделения блоков */
+        section:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h3 {
+            color: #333;
+            font-weight: 700;
+        }
+
+        /* === КАРТОЧКИ СТАТИСТИКИ === */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            border-top: 5px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        /* === КАРТОЧКИ ТЕОРИИ === */
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .theory-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .theory-card h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .theory-card ul {
+            padding-left: 20px;
+        }
+
+        .theory-card li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* === ТЕСТ (ВИКТОРИНА) === */
+        .quiz-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: auto;
+            box-shadow: var(--card-shadow);
+            border: 2px solid #ddd;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 15px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.2s;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .options label:hover {
+            background: #f0f0f0;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        #result {
+            margin-top: 30px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            display: none; /* Скрыт до результата */
+        }
+
+        /* === КОНТАКТЫ === */
+        .contacts-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-item {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 2px solid transparent;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+            background: var(--white);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .author-info {
+            text-align: center; 
+            margin-top: 50px; 
+            padding: 20px; 
+            background: #fff; 
+            border-radius: 10px; 
+            box-shadow: var(--card-shadow);
+        }
+
+        /* === ПОДВАЛ === */
+        footer {
+            background: #212121;
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 0;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* === АДАПТИВНОСТЬ (МОБИЛЬНЫЕ) === */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 20px;
+                padding: 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">🔥 FireSafety Home</div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#stats">Статистика</a></li>
+                <li><a href="#theory">Теория</a></li>
+                <li><a href="#quiz">Проверь себя</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>ПОЖАРНАЯ БЕЗОПАСНОСТЬ<br>В БЫТУ</h1>
+            <p>Знать, чтобы выжить. Профилактика, правила действий и средства тушения.</p>
+            <a href="#quiz" class="btn">Пройти тест</a>
+        </div>
+    </section>
+
+    <!-- СТАТИСТИКА -->
+    <section id="stats">
+        <div class="container">
+            <h2>Цифры говорят</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">75%</div>
+                    <p>Пожаров происходит в жилом секторе</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">80%</div>
+                    <p>Погибших страдают от угарного газа</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">30%</div>
+                    <p>Причина — неосторожное обращение с огнем</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТЕОРИЯ -->
+    <section id="theory">
+        <div class="container">
+            <h2>Основы безопасности</h2>
+            <div class="theory-grid">
+                <div class="theory-card">
+                    <h3>🔺 Треугольник огня</h3>
+                    <p>Для пожара нужны три компонента:</p>
+                    <ul>
+                        <li><strong>Горючее вещество</strong> (мебель, ткань, пластик)</li>
+                        <li><strong>Окислитель</strong> (кислород в воздухе)</li>
+                        <li><strong>Источник зажигания</strong> (искра, пламя, нагрев)</li>
+                    </ul>
+                    <p style="background: #fff3e0; padding: 10px; border-radius: 5px; border-left: 3px solid var(--secondary-color);"><em>Убери один элемент — пожар прекратится!</em></p>
+                </div>
+                <div class="theory-card">
+                    <h3>🧯 Средства тушения</h3>
+                    <p><strong>Огнетушитель ОП (Порошковый):</strong> Универсальный, но загрязняет помещение.</p>
+                    <p><strong>Огнетушитель ОУ (Углекислотный):</strong> Не портит технику, не оставляет следов.</p>
+                    <p><strong>Противопожарное полотно:</strong> Идеально для кухни (накрыть посуду).</p>
+                </div>
+                <div class="theory-card">
+                    <h3>⚠️ Главные ошибки</h3>
+                    <ul>
+                        <li>❌ Тушить масло водой (вызовет взрыв пламени).</li>
+                        <li>❌ Пользоваться лифтом при пожаре.</li>
+                        <li>❌ Прятаться в шкафу или под кроватью.</li>
+                        <li>❌ Возвращаться в горящее помещение за вещами.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТЕСТ -->
+    <section id="quiz">
+        <div class="container">
+            <h2>Проверь свои знания</h2>
+            <div class="quiz-container">
+                <form id="quizForm">
+                    <div class="question">
+                        <p>1. Что делать, если загорелось масло на сковороде?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q1" value="0"> Залить водой</label>
+                            <label><input type="radio" name="q1" value="1"> Накрыть крышкой</label>
+                            <label><input type="radio" name="q1" value="0"> Вынести на балкон</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>2. Можно ли тушить электроприборы под напряжением водой?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q2" value="0"> Да, если огонь небольшой</label>
+                            <label><input type="radio" name="q2" value="1"> Нет, категорически нельзя</label>
+                            <label><input type="radio" name="q2" value="0"> Можно, если стоять далеко</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>3. Какой номер набрать для вызова пожарной охраны с мобильного?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q3" value="0"> 01</label>
+                            <label><input type="radio" name="q3" value="1"> 101 или 112</label>
+                            <label><input type="radio" name="q3" value="0"> 911</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>4. Где меньше всего дыма при пожаре?</p>
+                        <div class="options">
+                            <label><input type="radio" name="q4" value="1"> Внизу, у пола</label>
+                            <label><input type="radio" name="q4" value="0"> Под потолком</label>
+                            <label><input type="radio" name="q4" value="0"> Посередине комнаты</label>
+                        </div>
+                    </div>
+                    <!-- КНОПКА С ИСПРАВЛЕННЫМ onclick -->
+                    <button type="button" class="btn" onclick="checkQuiz()" style="width: 100%;">Узнать результат</button>
+                </form>
+                <div id="result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contacts">
+        <div class="container">
+            <h2>Экстренные службы</h2>
+            <div class="contacts-grid">
+                <a href="tel:101" class="contact-item">🔥 101 Пожарные</a>
+                <a href="tel:112" class="contact-item">🆘 112 МЧС</a>
+                <a href="tel:103" class="contact-item">🚑 103 Скорая</a>
+                <a href="tel:102" class="contact-item">👮 102 Полиция</a>
+            </div>
+            
+            <div class="author-info">
+                <!-- ЗАПОЛНИ СВОИ ДАННЫЕ НИЖЕ -->
+                <p style="font-size: 1.2rem; margin: 5px;"><strong>Автор проекта:</strong> Ученик 9 класса Пермяков Савелий Александрович</p>
+                <p style="font-size: 1.2rem; margin: 5px;">Школа № 61, 2026 год</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 FireSafety Home. Проект по ОБЖ.</p>
+            <p style="font-size: 0.9rem; margin-top: 10px; color: #aaa;">Береги себя и своих близких!</p>
+        </div>
+    </footer>
+
+    <!-- СКРИПТЫ (ЛОГИКА САЙТА) -->
+    <script>
+        function checkQuiz() {
+            let score = 0;
+            const form = document.getElementById('quizForm');
+            const resultDiv = document.getElementById('result');
+            
+            // Получаем ответы
+            const q1 = form.querySelector('input[name="q1"]:checked');
+            const q2 = form.querySelector('input[name="q2"]:checked');
+            const q3 = form.querySelector('input[name="q3"]:checked');
+            const q4 = form.querySelector('input[name="q4"]:checked');
+
+            // Проверка: все ли вопросы отвечены
+            if (!q1 || !q2 || !q3 || !q4) {
+                resultDiv.style.display = 'block';
+                resultDiv.style.background = "#fff3e0";
+                resultDiv.style.color = "#e65100";
+                resultDiv.style.border = "2px solid #e65100";
+                resultDiv.innerHTML = "⚠ Пожалуйста, ответьте на все вопросы!";
+                return;
+            }
+
+            // Подсчет баллов
+            score += parseInt(q1.value);
+            score += parseInt(q2.value);
+            score += parseInt(q3.value);
+            score += parseInt(q4.value);
+
+            // Вывод результата
+            let message = "";
+            let bgColor = "";
+            let textColor = "";
+            let borderColor = "";
+
+            if (score === 4) {
+                message = "✅ Отлично! Вы готовы к чрезвычайной ситуации (4/4).";
+                bgColor = "#e8f5e9";
+                textColor = "#2e7d32";
+                borderColor = "#2e7d32";
+            } else if (score >= 2) {
+                message = "⚠ Неплохо, но стоит повторить правила безопасности (" + score + "/4).";
+                bgColor = "#fff3e0";
+                textColor = "#ef6c00";
+                borderColor = "#ef6c00";
+            } else {
+                message = "❌ Внимание! Ваши знания недостаточны. Изучите раздел 'Теория' (" + score + "/4).";
+                bgColor = "#ffebee";
+                textColor = "#c62828";
+                borderColor = "#c62828";
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.style.background = bgColor;
+            resultDiv.style.color = textColor;
+            resultDiv.style.border = "2px solid " + borderColor;
+            resultDiv.innerHTML = message;
+        }
+
+        // Плавная прокрутка для меню
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
